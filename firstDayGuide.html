@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Day Guide 🚀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .coach-bubble {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen font-sans">
+    <!-- Coach Character -->
+    <div id="app" class="container mx-auto px-4 py-8 max-w-3xl">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-indigo-900">First Day Guide <span class="text-indigo-500">🚀</span></h1>
+            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                <i data-feather="help-circle" class="text-indigo-500"></i>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <!-- Progress Bar -->
+            <div class="h-2 bg-gray-100">
+                <div id="progress" class="h-full bg-gradient-to-r from-blue-400 to-purple-500 progress-bar" style="width: 0%"></div>
+            </div>
+
+            <!-- Coach Section -->
+            <div id="coach-section" class="p-6">
+                <div class="flex items-start space-x-4 mb-6">
+                    <div class="coach-bubble bg-indigo-100 p-4 rounded-2xl rounded-bl-none max-w-xs">
+                        <p class="text-indigo-900" id="coach-message">Hi there! I'm your First Day Guide. Let's get you started with just 3 quick questions!</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-md">
+                        <i data-feather="smile" class="text-white"></i>
+                    </div>
+                </div>
+
+                <!-- Question Container -->
+                <div id="question-container" class="space-y-6">
+                    <!-- Question 1 -->
+                    <div id="q1" class="question-block" data-aos="fade-up">
+                        <h3 class="text-lg font-medium text-gray-800 mb-3">What brings you here today?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="selectOption(1, 'Learn')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-blue-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i data-feather="book" class="text-blue-500"></i>
+                                    </div>
+                                    <span>Learn something new</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(1, 'Explore')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-purple-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                        <i data-feather="compass" class="text-purple-500"></i>
+                                    </div>
+                                    <span>Explore features</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(1, 'Complete')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-green-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                        <i data-feather="check-circle" class="text-green-500"></i>
+                                    </div>
+                                    <span>Complete a task</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(1, 'Other')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-yellow-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                                        <i data-feather="more-horizontal" class="text-yellow-500"></i>
+                                    </div>
+                                    <span>Something else</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 (hidden initially) -->
+                    <div id="q2" class="question-block hidden" data-aos="fade-up">
+                        <h3 class="text-lg font-medium text-gray-800 mb-3">How much time do you have right now?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="selectOption(2, '5min')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-blue-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i data-feather="clock" class="text-blue-500"></i>
+                                    </div>
+                                    <span>Just 5 minutes</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(2, '15min')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-purple-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                        <i data-feather="watch" class="text-purple-500"></i>
+                                    </div>
+                                    <span>About 15 minutes</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(2, '30min')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-green-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                        <i data-feather="hourglass" class="text-green-500"></i>
+                                    </div>
+                                    <span>30 minutes or more</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 (hidden initially) -->
+                    <div id="q3" class="question-block hidden" data-aos="fade-up">
+                        <h3 class="text-lg font-medium text-gray-800 mb-3">What's your experience level?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <button onclick="selectOption(3, 'Beginner')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-blue-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i data-feather="star" class="text-blue-500"></i>
+                                    </div>
+                                    <span>Newbie</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(3, 'Intermediate')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-purple-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                        <i data-feather="award" class="text-purple-500"></i>
+                                    </div>
+                                    <span>Some experience</span>
+                                </div>
+                            </button>
+                            <button onclick="selectOption(3, 'Advanced')" class="option-card p-4 border border-gray-200 rounded-xl text-left hover:bg-green-50 transition-all">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                        <i data-feather="zap" class="text-green-500"></i>
+                                    </div>
+                                    <span>Pretty comfortable</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section (hidden initially) -->
+                <div id="results-section" class="hidden p-6" data-aos="zoom-in">
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center">
+                                <i data-feather="check" class="text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-indigo-900">Your Personalized First Step</h3>
+                        </div>
+                        <div id="recommendation" class="mb-6">
+                            <p class="text-gray-700 mb-4">Based on your answers, here's what we recommend you try first:</p>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center mt-1">
+                                        <i data-feather="target" class="text-indigo-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-indigo-900" id="action-title">Take the Quick Tour</h4>
+                                        <p class="text-gray-600 text-sm" id="action-desc">A 3-minute overview of key features to get you oriented.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button onclick="startOver()" class="text-indigo-500 hover:text-indigo-700 flex items-center space-x-1">
+                                <i data-feather="refresh-cw" class="w-4 h-4"></i>
+                                <span>Start over</span>
+                            </button>
+                            <button onclick="startAction()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg flex items-center space-x-2 transition-colors">
+                                <span>Let's do it!</span>
+                                <i data-feather="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Nudge Example (hidden initially) -->
+        <div id="nudge" class="fixed bottom-4 right-4 hidden" data-aos="fade-left">
+            <div class="bg-white rounded-xl shadow-xl p-4 max-w-xs border border-indigo-100">
+                <div class="flex items-start space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                        <i data-feather="bell" class="text-indigo-500"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-indigo-900">Friendly Reminder</h4>
+                        <p class="text-gray-600 text-sm">You haven't completed your first step yet. You've got this! 💪</p>
+                        <button onclick="dismissNudge()" class="mt-2 text-indigo-500 text-sm flex items-center space-x-1">
+                            <span>Dismiss</span>
+                            <i data-feather="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize animations and icons
+        AOS.init();
+        feather.replace();
+
+        // User responses storage
+        const userResponses = {};
+        let currentQuestion = 1;
+
+        // Select option function
+        function selectOption(questionNum, value) {
+            userResponses[`q${questionNum}`] = value;
+            
+            // Update progress bar
+            document.getElementById('progress').style.width = `${(questionNum / 3) * 100}%`;
+            
+            // Hide current question
+            document.getElementById(`q${questionNum}`).classList.add('hidden');
+            
+            // Show next question or results
+            if (questionNum < 3) {
+                currentQuestion = questionNum + 1;
+                document.getElementById(`q${currentQuestion}`).classList.remove('hidden');
+                
+                // Update coach message
+                const messages = [
+                    "Great choice! Next question...",
+                    "Awesome! Just one more to go!",
+                    "Perfect! Calculating your perfect first step..."
+                ];
+                document.getElementById('coach-message').textContent = messages[questionNum - 1];
+            } else {
+                showResults();
+            }
+        }
+
+        // Show results based on user responses
+        function showResults() {
+            document.getElementById('question-container').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            document.getElementById('progress').style.width = '100%';
+            
+            // Update coach message
+            document.getElementById('coach-message').textContent = "Here's your perfect first step! Ready to get started?";
+            
+            // Set recommendation based on responses (simplified logic)
+            const actionTitle = document.getElementById('action-title');
+            const actionDesc = document.getElementById('action-desc');
+            
+            if (userResponses.q1 === 'Learn') {
+                actionTitle.textContent = "Watch the Introduction Video";
+                actionDesc.textContent = "A 5-minute overview of core concepts to get you started.";
+            } else if (userResponses.q1 === 'Explore') {
+                actionTitle.textContent = "Take the Interactive Tour";
+                actionDesc.textContent = "Explore key features with our guided walkthrough.";
+            } else {
+                actionTitle.textContent = "Complete the Getting Started Checklist";
+                actionDesc.textContent = "A simple 3-step process to set up your account.";
+            }
+            
+            // Show nudge after 30 seconds (demo purposes)
+            setTimeout(() => {
+                document.getElementById('nudge').classList.remove('hidden');
+            }, 30000);
+        }
+
+        // Start over function
+        function startOver() {
+            currentQuestion = 1;
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('q1').classList.remove('hidden');
+            document.getElementById('q2').classList.add('hidden');
+            document.getElementById('q3').classList.add('hidden');
+            document.getElementById('progress').style.width = '0%';
+            document.getElementById('coach-message').textContent = "Hi there! I'm your First Day Guide. Let's get you started with just 3 quick questions!";
+            document.getElementById('nudge').classList.add('hidden');
+        }
+
+        // Start action function
+        function startAction() {
+            alert("Starting your recommended action! (This would navigate to the appropriate feature in a real app)");
+        }
+
+        // Dismiss nudge
+        function dismissNudge() {
+            document.getElementById('nudge').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
